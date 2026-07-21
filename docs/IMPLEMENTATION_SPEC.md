@@ -797,3 +797,5 @@ Captured so future subagents have direction; each item becomes its own WP when s
 ## Contract changelog
 
 - (empty — append here when contracts change)
+- WP-12: Added remotes RequestLeaderboard, LeaderboardData, InviteAssist, AssistAccepted, DefenseReportData, RequestDefenseReport to Constants.Remotes (Section 3 additive).
+- WP-12: Added anti-abuse functions to LeaderboardService: checkRaidFrequency, checkAltFarming, applyLootFloor.

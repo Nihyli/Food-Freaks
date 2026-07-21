@@ -33,6 +33,12 @@ Constants.Remotes = {
 	Notify = "Notify",
 	OnboardingState = "OnboardingState",
 	DefenseReport = "DefenseReport",
+	RequestLeaderboard = "RequestLeaderboard",
+	LeaderboardData = "LeaderboardData",
+	InviteAssist = "InviteAssist",
+	AssistAccepted = "AssistAccepted",
+	DefenseReportData = "DefenseReportData",
+	RequestDefenseReport = "RequestDefenseReport",
 }
 
 Constants.SLOT_NAMES = { "Head", "Body", "Arms", "Legs", "Topping" }
