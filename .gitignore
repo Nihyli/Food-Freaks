@@ -1,0 +1,16 @@
+# Project place file
+/firstGame.rbxlx
+
+# Roblox Studio lock files
+/*.rbxlx.lock
+/*.rbxl.lock
+/wally.toml
+/selene.toml
+/wally.toml
+/rokit.toml
+/wally.lock
+/stylua.toml
+/IMPLEMENTATION_SPEC.md
+
+
+sourcemap.json
