@@ -98,7 +98,7 @@ function Network.register(config: {
 				violations[player] = (violations[player] or 0) + 1
 				warn(`[Network] Cooldown: {player.Name} on {config.name} (violation {violations[player]})`)
 				if isStudio then
-					print(`[Network][Debug] Cooldown drop for {player.Name} on {config.name} — {now - last:.2f}s < {cooldown}s`)
+					print(`[Network][Debug] Cooldown drop for {player.Name} on {config.name} — {string.format("%.2f", now - last)}s < {cooldown}s`)
 				end
 				if violations[player] >= Constants.RATE_LIMIT_KICK_AFTER then
 					player:Kick("Too many requests.")

@@ -16,13 +16,26 @@ export type PartDefinition = {
 	visual: VisualSpec,
 }
 
-export type VisualSpec = { { shape: "Block" | "Ball" | "Cylinder" | "Wedge", size: Vector3, offset: CFrame, color: Color3, material: Enum.Material? } }
+export type VisualSpec = {
+	{
+		shape: "Block" | "Ball" | "Cylinder" | "Wedge",
+		size: Vector3,
+		offset: CFrame,
+		color: Color3,
+		material: Enum.Material?,
+	}
+}
 
 export type TraitDefinition = {
 	id: string,
 	displayName: string,
 	description: string,
-	status: { kind: "burn" | "slow" | "weaken" | "heal" | "shieldSelf" | "haste", magnitude: number, duration: number, chance: number },
+	status: {
+		kind: "burn" | "slow" | "weaken" | "heal" | "shieldSelf" | "haste",
+		magnitude: number,
+		duration: number,
+		chance: number,
+	},
 }
 
 export type SynergyRule = {
@@ -46,7 +59,13 @@ export type RaidClientState = {
 	defenders: { CombatantSnapshot }?,
 	commands: { [string]: number }?,
 }
-export type CombatantSnapshot = { id: string, name: string, hp: number, maxHp: number, team: "attack" | "defend" }
+export type CombatantSnapshot = {
+	id: string,
+	name: string,
+	hp: number,
+	maxHp: number,
+	team: "attack" | "defend",
+}
 
 export type CombatEvent =
 	{ kind: "damage", targetId: string, amount: number, crit: boolean }

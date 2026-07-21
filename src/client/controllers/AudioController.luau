@@ -12,15 +12,17 @@ local deps: { [string]: any } = {}
 local sounds: { [string]: Sound } = {}
 local sfxEnabled = true
 
-local SOUND_DEFS: { { name: string, id: string, volume: number } } = {
-	{ name = "rollReveal", id = "rbxassetid://0", volume = 0.8 },
-	{ name = "rollEpic", id = "rbxassetid://0", volume = 1.0 },
-	{ name = "hit", id = "rbxassetid://0", volume = 0.5 },
-	{ name = "crit", id = "rbxassetid://0", volume = 0.7 },
-	{ name = "death", id = "rbxassetid://0", volume = 0.6 },
-	{ name = "raidWin", id = "rbxassetid://0", volume = 1.0 },
-	{ name = "raidLose", id = "rbxassetid://0", volume = 0.9 },
-	{ name = "uiClick", id = "rbxassetid://0", volume = 0.4 },
+-- Built-in engine sounds (always available, no uploads needed).
+-- Swap for uploaded asset ids during the polish phase.
+local SOUND_DEFS: { { name: string, id: string, volume: number, speed: number? } } = {
+	{ name = "rollReveal", id = "rbxasset://sounds/swoosh.mp3", volume = 0.8 },
+	{ name = "rollEpic", id = "rbxasset://sounds/electronicpingshort.wav", volume = 1.0, speed = 0.7 },
+	{ name = "hit", id = "rbxasset://sounds/snap.mp3", volume = 0.5 },
+	{ name = "crit", id = "rbxasset://sounds/splat.mp3", volume = 0.7 },
+	{ name = "death", id = "rbxasset://sounds/uuhhh.mp3", volume = 0.6 },
+	{ name = "raidWin", id = "rbxasset://sounds/electronicpingshort.wav", volume = 1.0, speed = 1.2 },
+	{ name = "raidLose", id = "rbxasset://sounds/uuhhh.mp3", volume = 0.9, speed = 0.8 },
+	{ name = "uiClick", id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.4, speed = 1.5 },
 }
 
 function AudioController.play(soundName: string)
@@ -50,6 +52,9 @@ function AudioController.init(initDeps: { [string]: any })
 		sound.Name = def.name
 		sound.SoundId = def.id
 		sound.Volume = def.volume
+		if def.speed then
+			sound.PlaybackSpeed = def.speed
+		end
 		sound.Parent = folder
 		sounds[def.name] = sound
 		table.insert(preloadList, sound)
@@ -62,8 +67,8 @@ end
 
 function AudioController.start()
 	deps.Net.onceProfileLoaded(function(profile: any)
-		if profile and profile.settings then
-			if profile.settings.Sfx == false then
+		if profile and profile.Settings then
+			if profile.Settings.Sfx == false then
 				sfxEnabled = false
 			end
 		end

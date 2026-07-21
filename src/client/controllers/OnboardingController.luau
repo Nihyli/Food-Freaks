@@ -45,12 +45,14 @@ local function pointAt(target: Instance?, caption: string?)
 	end
 
 	if caption and captionLabel then
-		(captionLabel :: TextLabel).Text = caption
+		local label = captionLabel :: TextLabel
+		label.Text = caption
 	end
 
 	if not target then
 		if arrowImage then
-			(arrowImage :: ImageLabel).Visible = false
+			local arrow = arrowImage :: ImageLabel
+			arrow.Visible = false
 		end
 		return
 	end
@@ -61,8 +63,9 @@ local function pointAt(target: Instance?, caption: string?)
 		local absSize = guiObj.AbsoluteSize
 		local cx = absPos.X + absSize.X / 2
 		local ty = absPos.Y - 52
-		(arrowImage :: ImageLabel).Position = UDim2.fromOffset(math.floor(cx - 24), math.floor(ty))
-		(arrowImage :: ImageLabel).Visible = true
+		local arrow = arrowImage :: ImageLabel
+		arrow.Position = UDim2.fromOffset(math.floor(cx - 24), math.floor(ty))
+		arrow.Visible = true
 	end
 end
 
@@ -71,8 +74,8 @@ local function buildOverlay()
 		return
 	end
 
-	overlayGui = Instance.new("ScreenGui")
-	local gui = overlayGui :: ScreenGui
+	local gui = Instance.new("ScreenGui")
+	overlayGui = gui
 	gui.Name = "OnboardingOverlay"
 	gui.DisplayOrder = 100
 	gui.ResetOnSpawn = false
@@ -287,8 +290,8 @@ local function buildQuestPanel()
 		return
 	end
 
-	questGui = Instance.new("ScreenGui")
-	local gui = questGui :: ScreenGui
+	local gui = Instance.new("ScreenGui")
+	questGui = gui
 	gui.Name = "QuestPanel"
 	gui.DisplayOrder = 50
 	gui.ResetOnSpawn = false
@@ -357,7 +360,8 @@ local function buildQuestPanel()
 
 	toggle.Activated:Connect(function()
 		if questPanel then
-			(questPanel :: Frame).Visible = not (questPanel :: Frame).Visible
+			local panel = questPanel :: Frame
+			panel.Visible = not panel.Visible
 		end
 	end)
 end
@@ -368,7 +372,8 @@ local function refreshQuestList()
 		return
 	end
 
-	for _, child in (list :: ScrollingFrame):GetChildren() do
+	local scroll = list :: ScrollingFrame
+	for _, child in scroll:GetChildren() do
 		if child:IsA("Frame") then
 			child:Destroy()
 		end
@@ -387,26 +392,31 @@ local function showStep(stepId: string)
 	buildOverlay()
 
 	if overlayGui then
-		(overlayGui :: ScreenGui).Enabled = true
+		local gui = overlayGui :: ScreenGui
+		gui.Enabled = true
 	end
 
 	local caption = STEP_CAPTIONS[stepId] or ""
 	if captionLabel then
-		(captionLabel :: TextLabel).Text = caption
+		local label = captionLabel :: TextLabel
+		label.Text = caption
 	end
 
 	if beginButton then
-		(beginButton :: TextButton).Visible = (stepId == "welcome")
+		local begin = beginButton :: TextButton
+		begin.Visible = (stepId == "welcome")
 	end
 
 	if arrowImage then
-		(arrowImage :: ImageLabel).Visible = (stepId ~= "welcome")
+		local arrow = arrowImage :: ImageLabel
+		arrow.Visible = (stepId ~= "welcome")
 	end
 end
 
 local function hideOverlay()
 	if overlayGui then
-		(overlayGui :: ScreenGui).Enabled = false
+		local gui = overlayGui :: ScreenGui
+		gui.Enabled = false
 	end
 end
 
@@ -414,7 +424,8 @@ local function onOnboardingState(payload: any)
 	if payload == nil then
 		hideOverlay()
 		if questPanel then
-			(questPanel :: Frame).Visible = true
+			local panel = questPanel :: Frame
+			panel.Visible = true
 		end
 		return
 	end
